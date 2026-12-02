@@ -3,10 +3,11 @@ import { db } from "@/lib/db";
 import { getContent, fill } from "@/lib/content";
 import { getBrands, getProducts, kindLabel, productCountLabel } from "@/lib/catalog";
 import { Eyebrow, Icon, type IconName } from "@/components/Icons";
-import { Bottle, HeroBottles, LimeSlice, Mountains, Vineyard } from "@/components/Bottle";
+import { HeroBottles, LimeSlice, Mountains, Vineyard } from "@/components/Bottle";
 import { Newsletter } from "@/components/chrome/Footer";
 import { ToppersGrid } from "@/components/shop/ToppersGrid";
 import { RecipeCard } from "@/components/shop/RecipeCard";
+import { BrandCard } from "@/components/shop/BrandCard";
 import { imgSrc, imgSrcSet } from "@/lib/image-urls";
 
 export default async function HomePage() {
@@ -79,17 +80,7 @@ export default async function HomePage() {
           <Link href="/merken" className="link-strong">Alle merken →</Link>
         </div>
         <div className="brand-grid scroller">
-          {brands.map((b) => (
-            <Link key={b.slug} href={`/merken/${b.slug}`} className="brand-card">
-              <div className="brand-card-art" style={{ background: b.tint }}>
-                <div style={{ marginBottom: -6 }}><Bottle kind={b.kind} label={b.labelColor} width={54} height={132} /></div>
-              </div>
-              <div className="brand-card-body">
-                <strong>{b.name}</strong>
-                <span>{kindLabel(b.kind)} · {productCountLabel(b.productCount)}</span>
-              </div>
-            </Link>
-          ))}
+          {brands.map((b) => <BrandCard key={b.slug} b={b} />)}
         </div>
       </section>
 
