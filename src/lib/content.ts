@@ -17,12 +17,12 @@ export type SiteContent = {
     instagram: string; facebook: string; linkedin: string;
   };
   topbar: string[];
-  hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string; stats: Stat[]; featuredSlug: string; featuredNotes: string };
+  hero: { eyebrow: string; title: string; lead: string; primary: string; secondary: string; stats: Stat[]; featuredSlug: string; featuredNotes: string; image: string; imageAlt: string };
   usps: Usp[];
   brands: { eyebrow: string; title: string };
   toppers: { eyebrow: string; title: string };
   cocktails: { eyebrow: string; title: string; lead: string };
-  story: { eyebrow: string; title: string; text: string; grapes: string[]; caption: string };
+  story: { eyebrow: string; title: string; text: string; grapes: string[]; caption: string; image: string };
   horeca: { eyebrow: string; title: string; text: string; pageIntro: string; points: string[] };
   newsletter: { title: string; text: string };
   footer: { tagline: string };
@@ -61,6 +61,9 @@ export const DEFAULT_CONTENT: SiteContent = {
     ],
     featuredSlug: "spirit-of-the-incas-quebranta-700-ml",
     featuredNotes: "Hooi · banaan · lúcuma · passievrucht · chocolade · citrus",
+    // Uploaded photo (image key) replacing the drawn bottles; empty shows the drawing.
+    image: "",
+    imageAlt: "",
   },
   usps: [
     { icon: "andes", title: "Direct uit Peru", text: "Zelf geïmporteerd, zonder tussenhandel." },
@@ -81,6 +84,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     text: "Pisco is een druivendistillaat uit de wijngaarden van Peru, zoals die van Ica en Arequipa. Vroeger werd het bewaard in stenen kruiken; de naam „pisko” komt uit het Quechua. Er zijn acht toegestane druivenrassen:",
     grapes: ["Quebranta", "Italia", "Torontel", "Moscatel", "Mollar", "Negra Criolla", "Uvina", "Albilla"],
     caption: "Wijngaarden van Ica, Peru",
+    image: "", // uploaded photo replacing the drawn vineyard
   },
   horeca: {
     eyebrow: "Zakelijk",

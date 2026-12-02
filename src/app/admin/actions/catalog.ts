@@ -7,6 +7,7 @@ import { requireAdmin } from "@/lib/auth";
 import { slugify } from "@/lib/slug";
 import { parseMoney } from "@/lib/money";
 import { processAndStoreImage, deleteImageRenditions, newImageKey } from "@/lib/images";
+import { storeUpload } from "@/lib/uploads";
 
 export type ActionState = { ok?: string; error?: string } | null;
 
@@ -22,15 +23,6 @@ function num(form: FormData, key: string, fallback = 0): number {
 }
 function hex(v: string, fallback: string): string {
   return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toUpperCase() : fallback;
-}
-
-async function storeUpload(form: FormData, field: string): Promise<string | null | { error: string }> {
-  const f = form.get(field);
-  if (!(f instanceof File) || f.size === 0) return null;
-  if (f.size > 25 * 1024 * 1024) return { error: `${f.name} is over 25 MB` };
-  if (!/^image\/(jpeg|png|webp|avif|gif|heic|heif)$/.test(f.type)) return { error: `${f.name} isn't a supported image` };
-  const res = await processAndStoreImage(Buffer.from(await f.arrayBuffer()), newImageKey());
-  return res.key;
 }
 
 /* ── Brands ─────────────────────────────────────────────────────────── */

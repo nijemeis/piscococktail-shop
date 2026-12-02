@@ -7,6 +7,7 @@ import { Bottle, HeroBottles, LimeSlice, Mountains, Vineyard } from "@/component
 import { Newsletter } from "@/components/chrome/Footer";
 import { ToppersGrid } from "@/components/shop/ToppersGrid";
 import { RecipeCard } from "@/components/shop/RecipeCard";
+import { imgSrc, imgSrcSet } from "@/lib/image-urls";
 
 export default async function HomePage() {
   const [content, brands, products, recipes] = await Promise.all([
@@ -37,10 +38,16 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="hero-art">
-          <LimeSlice />
-          <div className="hero-ground" />
-          <div className="hero-runner cloth-runner" aria-hidden="true" />
-          <HeroBottles />
+          {h.image ? (
+            <img className="art-photo" src={imgSrc(h.image, 1600)} srcSet={imgSrcSet(h.image)} sizes="(max-width: 900px) 100vw, 640px" alt={h.imageAlt} fetchPriority="high" />
+          ) : (
+            <>
+              <LimeSlice />
+              <div className="hero-ground" />
+              <div className="hero-runner cloth-runner" aria-hidden="true" />
+              <HeroBottles />
+            </>
+          )}
           {featured && (
             <div className="hero-card">
               <span className="k">Uitgelicht</span>
@@ -116,7 +123,9 @@ export default async function HomePage() {
       <section className="wrap" style={{ paddingBlock: 96 }}>
         <div className="story">
           <div className="story-art">
-            <Vineyard />
+            {content.story.image
+              ? <img className="art-photo" src={imgSrc(content.story.image, 1600)} srcSet={imgSrcSet(content.story.image)} sizes="(max-width: 900px) 100vw, 600px" alt={content.story.caption} loading="lazy" />
+              : <Vineyard />}
             <span className="pill-label">{content.story.caption}</span>
           </div>
           <div className="story-copy">

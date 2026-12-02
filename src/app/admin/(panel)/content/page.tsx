@@ -3,7 +3,7 @@ import { getContent } from "@/lib/content";
 import { saveContentForm } from "@/app/admin/actions/settings";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { SubmitButton } from "@/components/admin/SubmitButton";
-import { List, Text } from "@/components/admin/ContentFields";
+import { ImageField, List, Text } from "@/components/admin/ContentFields";
 
 const USP_ICONS = ["andes", "grapes", "llama", "temple", "payment", "cart"];
 
@@ -20,6 +20,8 @@ export default async function ContentPage() {
 
       <ActionForm action={saveContentForm} className="panel form-grid">
         <h2>Home — hero</h2>
+        <ImageField name="hero.image" label="Hero photo" value={c.hero.image} help="Replaces the drawn bottles. Landscape or square, at least 1200 px wide. The ‘Uitgelicht’ card stays on top, bottom left." />
+        <Text name="hero.imageAlt" label="Photo description (for screen readers and Google)" value={c.hero.imageAlt} />
         <div className="form-2">
           <Text name="hero.eyebrow" label="Eyebrow" value={c.hero.eyebrow} />
           <Text name="hero.title" label="Headline" value={c.hero.title} />
@@ -76,6 +78,7 @@ export default async function ContentPage() {
 
       <ActionForm action={saveContentForm} className="panel form-grid">
         <h2>Home — story of pisco</h2>
+        <ImageField name="story.image" label="Story photo" value={c.story.image} help="Replaces the drawn vineyard. The caption below is shown on the photo and used as its description." />
         <div className="form-3">
           <Text name="story.eyebrow" label="Eyebrow" value={c.story.eyebrow} />
           <Text name="story.title" label="Title" value={c.story.title} />

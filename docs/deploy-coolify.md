@@ -66,6 +66,7 @@ After the first deploy is healthy, open **Coolify → the app → Terminal** and
 ```bash
 npm run import:woo -- --dry-run   # lists what it would do
 npm run import:woo
+npx tsx scripts/translations-nl.ts # Dutch product and brand texts (the shop's texts are mostly English)
 ```
 
 This creates the brands (categories), the products, their photos, the two news posts
