@@ -1,0 +1,213 @@
+// PiscoCocktail.nl webshop data model.
+// PostgreSQL everywhere: a local `piscococktail` database in development and a
+// Postgres resource on the Coolify server in production.
+// Money is always stored as integer cents (EUR, incl. VAT and excise).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+// A producer ("huis"): Don Merejo, Hacienda del Abuelo, Intipalka, …
+model Brand {
+  id         String    @id @default(cuid())
+  name       String
+  slug       String    @unique
+  legacySlug String?   @unique // WooCommerce category slug, for redirects (dm, hda, …)
+  kind       String    @default("pisco") // pisco | wine
+  tagline    String    @default("")
+  story      String    @default("") // plain text, paragraphs separated by blank lines
+  region     String    @default("")
+  tint       String    @default("#EDE3D4") // card background
+  labelColor String    @default("#6B4E2E") // label colour of the illustrated bottle
+  imageKey   String    @default("")
+  sort       Int       @default(0)
+  published  Boolean   @default(true)
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Product {
+  id               String         @id @default(cuid())
+  wooId            Int?           @unique // id in the old WooCommerce shop (the import is idempotent on this)
+  legacySlug       String?        @unique // old /product/<slug>/ URL, redirected to the new slug
+  sku              String         @default("")
+  title            String
+  slug             String         @unique
+  brandId          String
+  brand            Brand          @relation(fields: [brandId], references: [id])
+  kind             String         @default("pisco") // pisco | wine
+  shortDescription String         @default("")
+  description      String         @default("") // plain text, paragraphs separated by blank lines
+  tastingNotes     String         @default("")
+  servingTips      String         @default("")
+  grape            String         @default("") // Quebranta, Acholado, Malbec…
+  style            String         @default("") // Puro, Acholado, Mosto Verde, Rood, Wit…
+  volumeMl         Int?
+  abv              String         @default("") // "42%"
+  region           String         @default("")
+  badge            String         @default("") // Topper | Nieuw (Aanbieding is automatic when compareAt is set)
+  priceCents       Int
+  compareAtCents   Int? // old price, shown struck through
+  stock            Int? // null = not tracked; 0 = sold out
+  published        Boolean        @default(true)
+  featured         Boolean        @default(false)
+  sort             Int            @default(0)
+  images           ProductImage[]
+  orderLines       OrderLine[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([brandId])
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  key       String // storage key (without size suffix)
+  sourceUrl String  @default("") // where an imported image came from
+  alt       String  @default("")
+  width     Int     @default(0)
+  height    Int     @default(0)
+  sort      Int     @default(0)
+}
+
+model Recipe {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  minutes     Int      @default(3)
+  tint        String   @default("#F3E7C9")
+  glass       String   @default("coupe") // coupe | highball | tumbler (icon)
+  intro       String   @default("")
+  ingredients String   @default("") // one per line
+  steps       String   @default("") // one per line
+  summary     String   @default("") // "Pisco · limoen · suikersiroop"
+  sort        Int      @default(0)
+  featured    Boolean  @default(true)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  wpId        Int?     @unique
+  title       String
+  slug        String   @unique
+  excerpt     String   @default("")
+  body        String   @default("") // plain text, paragraphs separated by blank lines
+  imageKey    String   @default("")
+  publishedAt DateTime @default(now())
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ShippingZone {
+  id            String  @id @default(cuid())
+  key           String  @unique // NL, BE
+  name          String
+  countries     String  @default("") // comma-separated ISO-3166 alpha-2
+  rateCents     Int
+  freeFromCents Int? // free shipping from this subtotal; null = never
+  transit       String  @default("")
+  sort          Int     @default(0)
+  active        Boolean @default(true)
+}
+
+model Order {
+  id                    String       @id @default(cuid())
+  number                String       @unique // PC-10421
+  status                String       @default("pending")
+  // pending → paid → packed → shipped → delivered | cancelled | refunded
+  email                 String
+  phone                 String       @default("")
+  company               String       @default("")
+  firstName             String
+  lastName              String
+  street                String
+  houseNo               String
+  postcode              String
+  city                  String
+  country               String // ISO alpha-2
+  zoneKey               String
+  zoneName              String
+  deliveryMethod        String       @default("ship") // ship | collect
+  paymentMethod         String       @default("")
+  ageConfirmed          Boolean      @default(false)
+  subtotalCents         Int
+  shippingCents         Int
+  totalCents            Int
+  vatCents              Int          @default(0)
+  customerNote          String       @default("")
+  stripeSessionId       String?      @unique
+  stripePaymentIntentId String?      @unique
+  trackingCode          String       @default("")
+  stockApplied          Boolean      @default(false)
+  lines                 OrderLine[]
+  events                OrderEvent[]
+  paidAt                DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+}
+
+model OrderLine {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  product      Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productTitle String
+  brandName    String   @default("")
+  imageKey     String   @default("")
+  qty          Int
+  unitCents    Int
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    String
+  note      String   @default("")
+  createdAt DateTime @default(now())
+}
+
+// Contact form and horeca price-list requests.
+model Inquiry {
+  id        String   @id @default(cuid())
+  kind      String   @default("contact") // contact | horeca
+  name      String
+  company   String   @default("")
+  email     String
+  phone     String   @default("")
+  message   String   @default("")
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+// Site content and settings, one JSON document per key (e.g. "content").
+model Setting {
+  key       String   @id
+  json      String
+  updatedAt DateTime @updatedAt
+}
+
+model Counter {
+  name  String @id
+  value Int
+}

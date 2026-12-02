@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>PiscoCocktail.nl — Productpagina</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FAF7F2}
+a{color:#1F6F78}a:hover{color:#16535A}
+.cloth-strip{background-image:url(/_blob/41d086e458205c21f96ba38909df72f7);background-repeat:repeat-x;background-size:auto 100%;background-position:center}
+.cta{background-image:url(/_blob/41d086e458205c21f96ba38909df72f7),url(/_blob/5ebfbb263f5c00746e8459d08530c6f3);background-repeat:repeat-x,repeat;background-size:auto 6px,30px 30px;background-position:left bottom,center;overflow:hidden}
+.cta:hover{background-color:#16535A !important}
+.cta-round{background-image:url(/_blob/5ebfbb263f5c00746e8459d08530c6f3);background-size:22px 22px;background-position:center}
+.cta-round:hover{background-color:#16535A !important}
+.cloth-runner{background-image:url(/_blob/abd4b61a6c11ddd7f2cd664038f824e8);background-repeat:repeat-x;background-size:auto 100%;background-position:center}
+</style>
+</helmet>
+<div style="width: 100%; background: #FAF7F2; color: #1E2A32; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+  <!-- Header -->
+  <header style="background: #FFFFFF; border-bottom: 1px solid #E8E2D8">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between">
+      <a href="Main.dc.html" aria-label="PiscoCocktail.nl home" style="display: flex; align-items: center; min-height: 44px"><img src="/_blob/63f0a14748e488006a1e97081e474162" alt="PiscoCocktail.nl" style="height: 24px; width: auto; display: block"></a>
+      <nav aria-label="Hoofdmenu" style="display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 600; font-size: 16px">
+        <a href="#" style="color: #1E2A32; text-decoration: none">Merken</a>
+        <a href="#" style="color: #1F6F78; text-decoration: none">Pisco</a>
+        <a href="#" style="color: #1E2A32; text-decoration: none">Wijn</a>
+        <a href="#" style="color: #1E2A32; text-decoration: none">Cocktails</a>
+        <a href="#" style="color: #1E2A32; text-decoration: none">Horeca</a>
+        <a href="#" style="color: #1E2A32; text-decoration: none">Nieuws</a>
+        <a href="#" style="color: #1E2A32; text-decoration: none">Contact</a>
+      </nav>
+      <div style="display: flex; gap: 4px; align-items: center">
+        <button type="button" aria-label="Zoeken" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #1E2A32"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0M15.3 15.3L20.5 20.5M8.9 10.5a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M13.36 11.69L14.20 12.03M11.69 13.36L12.03 14.20M9.31 13.36L8.97 14.20M7.64 11.69L6.80 12.03M7.64 9.31L6.80 8.97M9.31 7.64L8.97 6.80M11.69 7.64L12.03 6.80M13.36 9.31L14.20 8.97"></path></svg></button>
+        <a href="#" aria-label="Winkelmand, {{cart}} producten" class="cta" style="height: 44px; padding: 0 16px; border-radius: 22px; background-color: #1F6F78; color: #FFFFFF; display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8M5 8h14v8.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5ZM5 12.6l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5M8.5 19v2.5M12 19v2.5M15.5 19v2.5"></path></svg>Mandje · {{cart}}</a>
+      </div>
+    </div>
+  </header>
+  <div aria-hidden="true" class="cloth-strip" style="height: 30px"></div>
+
+  <!-- Breadcrumb -->
+  <nav aria-label="Kruimelpad" style="max-width: 1240px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 48px) 0; font-size: 14px; color: #56626B; display: flex; flex-wrap: wrap; gap: 8px">
+    <a href="Main.dc.html" style="color: #56626B">Home</a><span aria-hidden="true">/</span>
+    <a href="#" style="color: #56626B">Pisco</a><span aria-hidden="true">/</span>
+    <a href="#" style="color: #56626B">Hacienda del Abuelo</a><span aria-hidden="true">/</span>
+    <span style="color: #1E2A32">Quebranta Clásico 700 ml</span>
+  </nav>
+
+  <!-- Product -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px) 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="height: 620px; border-radius: 28px; background: #FFFFFF; border: 1px solid #ECE6DC; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+        
+        <span style="position: absolute; top: 20px; left: 20px; background: #F2EDE4; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600">Topper</span>
+        <svg width="170" height="510" viewBox="0 0 80 240" aria-hidden="true" style="position: relative"><path d="M32 6h16v8h-2v38c0 10 22 20 22 46v128c0 6-4 10-10 10H22c-6 0-10-4-10-10V98c0-26 22-36 22-46V14h-2z" fill="#E9EFED" stroke="#B9C7C3" stroke-width="1.2"></path><rect x="31" y="2" width="18" height="10" rx="2" fill="#1E2A32"></rect><rect x="18" y="126" width="44" height="68" rx="3" fill="#1F3B5A"></rect><rect x="26" y="144" width="28" height="3" fill="#F3E7C9"></rect><rect x="30" y="154" width="20" height="2" fill="#F3E7C9"></rect><rect x="28" y="180" width="24" height="2" fill="#D9B86A"></rect></svg>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <button type="button" aria-label="Foto 1: fles" style="height: 96px; border-radius: 16px; border: 2px solid #1F6F78; background: #F2EDE4"></button>
+        <button type="button" aria-label="Foto 2: etiket" style="height: 96px; border-radius: 16px; border: 1px solid #E3DCD0; background: #EDE6DA"></button>
+        <button type="button" aria-label="Foto 3: in een cocktail" style="height: 96px; border-radius: 16px; border: 1px solid #E3DCD0; background: #E2EAD5"></button>
+        <button type="button" aria-label="Foto 4: producent" style="height: 96px; border-radius: 16px; border: 1px solid #E3DCD0; background: #E6E0D2"></button>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <a href="#" style="display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6F78; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path></svg>Hacienda del Abuelo</a>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(39px, 4.1vw, 55px); line-height: 1.08">Quebranta Clásico 700 ml</h1>
+      <p style="margin: 0; color: #4A5660; font-size: 18px">Een zuivere pisco van de Quebranta-druif, de klassieke basis voor een Pisco Sour. [KORTE PRODUCTOMSCHRIJVING]</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <span style="padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3DCD0; font-size: 14px; font-weight: 600">Druif: Quebranta</span>
+        <span style="padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3DCD0; font-size: 14px; font-weight: 600">Puro</span>
+        <span style="padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3DCD0; font-size: 14px; font-weight: 600">700 ml</span>
+        <span style="padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3DCD0; font-size: 14px; font-weight: 600">[ALC. %]</span>
+        <span style="padding: 6px 14px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E3DCD0; font-size: 14px; font-weight: 600">[REGIO]</span>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #ECE6DC; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 18px; margin-top: 6px">
+        <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+          <strong style="font-size: 39px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600">€ 28,99</strong>
+          <span style="font-size: 14px; color: #56626B">incl. btw en accijns</span>
+        </div>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #2E6B34"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Op voorraad · [LEVERTIJD]</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <div role="group" aria-label="Aantal" style="display: flex; align-items: center; border: 1.5px solid #CFC6B8; border-radius: 26px; height: 52px">
+            <button type="button" aria-label="Eén minder" onClick="{{dec}}" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 22px; color: #1E2A32; border-radius: 24px; cursor: pointer">−</button>
+            <span aria-live="polite" style="min-width: 32px; text-align: center; font-weight: 700">{{qty}}</span>
+            <button type="button" aria-label="Eén meer" onClick="{{inc}}" style="width: 48px; height: 48px; border: 0; background: transparent; font-size: 22px; color: #1E2A32; border-radius: 24px; cursor: pointer">+</button>
+          </div>
+          <button type="button" onClick="{{add}}" class="cta" style="flex: 1 1 220px; min-height: 52px; border-radius: 26px; border: 0; background-color: #1F6F78; color: #FFFFFF; font: inherit; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8M5 8h14v8.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5ZM5 12.6l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5M8.5 19v2.5M12 19v2.5M15.5 19v2.5"></path></svg>{{addLabel}}</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; color: #4A5660">
+          <span style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 11.5V5.2c0-1 .7-1.7 1.6-1.7l.5-1.8.6 1.8h.8c1.5 0 2.5 1 2.5 2.2 0 .6-.4.9-1 .9H17v5.3M5.5 11h10A1.5 1.5 0 0 1 17 12.5v1.6a2 2 0 0 1-2 2H6.5a2.5 2.5 0 0 1-2.5-2.5v-.6A2 2 0 0 1 5.5 11ZM4.2 12.5L2.6 11.6M6.5 16v5M9.5 16v5M12.5 16v5M15.5 16v5M6.5 7.2h6v3.8h-6ZM9.5 7.2v3.8"></path></svg>Verzonden vanuit Leusden</span>
+          <span style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M9.8 12a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M15.33 13.38L17.17 14.14M13.38 15.33L14.14 17.17M10.62 15.33L9.86 17.17M8.67 13.38L6.83 14.14M8.67 10.62L6.83 9.86M10.62 8.67L9.86 6.83M13.38 8.67L14.14 6.83M15.33 10.62L17.17 9.86"></path></svg>Veilig betalen met iDEAL</span>
+          <span style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L8.5 9l3.5 5.5 2.5-3.5L22 20ZM6.8 11.9L8.5 9l1.7 2.7M15.3 5.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0"></path></svg>Direct uit Peru</span>
+          <span style="display: flex; gap: 8px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F6F78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4.5 21v-4h15v4M6.5 17v-4h11v4M8.5 13V9h7v4M10.5 9V6.5h3V9M10.7 21l.5-3h1.6l.5 3"></path></svg>Zakelijk bestellen? <a href="#" style="font-weight: 600">Vraag aan</a></span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div style="margin-top: 8px">
+        <div role="tablist" aria-label="Productinformatie" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E3DCD0">
+          <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+            <sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}">
+              <button type="button" role="tab" aria-selected="true" onClick="{{t.pick}}" style="min-height: 46px; padding: 0 16px; border: 0; border-bottom: 3px solid #1F6F78; background: transparent; font: inherit; font-weight: 700; font-size: 16px; color: #1E2A32; margin-bottom: -1px; cursor: pointer">{{t.label}}</button>
+            </sc-if>
+            <sc-if value="{{t.off}}" hint-placeholder-val="{{ true }}">
+              <button type="button" role="tab" aria-selected="false" onClick="{{t.pick}}" style="min-height: 46px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; background: transparent; font: inherit; font-weight: 700; font-size: 16px; color: #56626B; margin-bottom: -1px; cursor: pointer">{{t.label}}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+        <div role="tabpanel" style="padding: 20px 2px 0; color: #4A5660; font-size: 17px">
+          <sc-if value="{{show.desc}}" hint-placeholder-val="{{ true }}">
+            <p style="margin: 0 0 12px">Quebranta is de meest gebruikte pisco-druif van Peru: niet-aromatisch, vol en rond. Daardoor is deze Clásico ideaal als basis voor cocktails, maar ook puur een aanrader.</p>
+            <p style="margin: 0">[VERHAAL VAN DE PRODUCENT — HACIENDA DEL ABUELO]</p>
+          </sc-if>
+          <sc-if value="{{show.notes}}" hint-placeholder-val="{{ false }}">
+            <dl style="margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px">
+              <dt style="font-weight: 700; color: #1E2A32">Neus</dt><dd style="margin: 0">[PROEFNOTITIE]</dd>
+              <dt style="font-weight: 700; color: #1E2A32">Smaak</dt><dd style="margin: 0">[PROEFNOTITIE]</dd>
+              <dt style="font-weight: 700; color: #1E2A32">Afdronk</dt><dd style="margin: 0">[PROEFNOTITIE]</dd>
+            </dl>
+          </sc-if>
+          <sc-if value="{{show.serve}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 12px">Perfect voor een klassieke <a href="#">Pisco Sour</a> of <a href="#">Chilcano</a>. Puur: licht gekoeld, in een tulpglas.</p>
+          </sc-if>
+          <sc-if value="{{show.ship}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0">[VERZENDKOSTEN EN LEVERTIJD]. Bij levering kan om legitimatie worden gevraagd: wij verkopen geen alcohol aan personen onder de 18 jaar.</p>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Make it -->
+  <div aria-hidden="true" class="cloth-strip" style="height: 30px"></div>
+  <section style="position: relative; overflow: hidden; background: #16232A; color: #F2EFE8">
+    <svg aria-hidden="true" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 180px; pointer-events: none; opacity: 0.22"><path d="M0 200 L120 140 L190 175 L300 70 L360 120 L420 95 L520 160 L640 40 L720 110 L790 85 L880 150 L1000 60 L1080 120 L1150 100 L1260 165 L1340 120 L1440 150" fill="none" stroke="#C5D86D" stroke-width="1.5" stroke-linejoin="round"></path><path d="M0 220 L150 175 L260 192 L380 135 L470 172 L600 125 L760 182 L900 135 L1040 178 L1180 145 L1300 188 L1440 165" fill="none" stroke="#C5D86D" stroke-width="1" stroke-linejoin="round" opacity="0.6"></path><path d="M278 90 L300 70 L322 92 M618 60 L640 40 L662 62 M978 80 L1000 60 L1022 82" fill="none" stroke="#F2EFE8" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+    <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between">
+      <div style="flex: 1 1 520px">
+        <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C5D86D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path></svg>Maak er een Pisco Sour mee</span>
+        <h2 style="margin: 6px 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 39px">60 ml pisco · 30 ml limoen · 20 ml siroop · 1 eiwit</h2>
+        <p style="margin: 0; color: #C3CBC9">Droog shaken, dan met ijs. Afmaken met drie druppels angostura.</p>
+      </div>
+      <a href="#" style="min-height: 52px; padding: 0 28px; border-radius: 26px; background: #C5D86D; color: #16232A; font-weight: 700; display: flex; align-items: center; text-decoration: none">Volledig recept</a>
+    </div>
+  </section>
+
+  
+  <!-- Related -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 80px clamp(20px, 4vw, 48px)">
+    <h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 39px">Ook van Hacienda del Abuelo</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">
+      <sc-for list="{{related}}" as="p" hint-placeholder-count="3">
+        <article style="background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 260px; background: #F2EDE4; display: flex; align-items: center; justify-content: center">
+            <svg width="72" height="216" viewBox="0 0 80 240" aria-hidden="true"><path d="M32 6h16v8h-2v38c0 10 22 20 22 46v128c0 6-4 10-10 10H22c-6 0-10-4-10-10V98c0-26 22-36 22-46V14h-2z" fill="#E9EFED" stroke="#B9C7C3" stroke-width="1.5"></path><rect x="18" y="130" width="44" height="62" rx="3" fill="{{p.label}}"></rect><rect x="26" y="148" width="28" height="3" fill="#F3E7C9"></rect></svg>
+          </div>
+          <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+            <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #56626B">Hacienda del Abuelo</span>
+            <h3 style="margin: 0; font-size: 18px; font-weight: 600">{{p.name}}</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px">
+              <strong style="font-size: 20px">{{p.price}}</strong>
+              <button type="button" aria-label="{{p.aria}}" class="cta-round" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background-color: #1F6F78; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <div aria-hidden="true" class="cloth-runner" style="height: 56px"></div>
+  <footer style="background: #16232A; color: #A3AEAC; font-size: 13px">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between">
+      <span>PiscoCocktail.nl is een merknaam van FIA International VOF · KvK 50452592</span>
+      <span><strong style="color: #FFFFFF">NIX18</strong> — Wij verkopen geen alcohol aan personen onder de 18 jaar.</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { qty: 1, cart: 0, tab: 'desc', added: false };
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var defs = [
+      { id: 'desc', label: 'Beschrijving' },
+      { id: 'notes', label: 'Proefnotities' },
+      { id: 'serve', label: 'Serveertips' },
+      { id: 'ship', label: 'Verzending' }
+    ];
+    var base = 'min-height: 46px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; margin-bottom: -1px; ';
+    return {
+      qty: s.qty,
+      cart: s.cart,
+      addLabel: s.added ? 'Toegevoegd ✓' : 'In mandje',
+      dec: function () { self.setState({ qty: Math.max(1, s.qty - 1) }); },
+      inc: function () { self.setState({ qty: s.qty + 1 }); },
+      add: function () { self.setState({ cart: s.cart + s.qty, added: true }); },
+      tabs: defs.map(function (d) {
+        var on = d.id === s.tab;
+        return {
+          label: d.label,
+          on: on,
+          off: !on,
+          pick: function () { self.setState({ tab: d.id }); }
+        };
+      }),
+      show: { desc: s.tab === 'desc', notes: s.tab === 'notes', serve: s.tab === 'serve', ship: s.tab === 'ship' },
+      related: [
+        { name: 'Acholado Clásico 700 ml', price: '€ 28,99', label: '#1F3B5A', aria: 'Acholado Clásico in mandje' },
+        { name: 'Moscatel Premium 700 ml', price: '€ 32,49', label: '#2C2A4A', aria: 'Moscatel Premium in mandje' },
+        { name: '[PRODUCTNAAM]', price: '[PRIJS]', label: '#3E5B3A', aria: 'Product in mandje' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

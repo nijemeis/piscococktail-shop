@@ -1,0 +1,18 @@
+# Keep the build context small and secrets/local state out of the image.
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+# Local uploads and the dev database are never part of the image.
+storage
+prisma/*.db
+prisma/*.db-journal
+.git
+.gitignore
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+.do
+docs/design/screenshots
