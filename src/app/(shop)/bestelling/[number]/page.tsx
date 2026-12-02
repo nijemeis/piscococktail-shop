@@ -9,23 +9,23 @@ import { markOrderPaid } from "@/lib/order-service";
 import { STATUS_LABEL, TIMELINE, orderToken, statusLabel, type OrderStatus } from "@/lib/orders";
 import { Eyebrow } from "@/components/Icons";
 import { ClearCart } from "@/components/cart/ClearCart";
+import { OrderLookupForm } from "@/components/forms/OrderLookupForm";
 
 export const metadata: Metadata = { title: "Je bestelling", robots: { index: false } };
 
 /**
  * Order page. Reachable with the order number plus either the Stripe session id
- * (right after paying), the signed token from the emails, or the email address on the order, so numbers alone don't leak orders.
+ * (right after paying) or the signed token from the emails and the lookup form, so numbers alone don't leak orders.
  */
-export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<{ session_id?: string; mock?: string; email?: string; t?: string }> }) {
+export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Promise<{ session_id?: string; mock?: string; t?: string }> }) {
   const [{ number }, sp] = await Promise.all([params, searchParams]);
   let order = await db.order.findUnique({ where: { number }, include: { lines: true } });
   if (!order) notFound();
 
   const viaSession = !!sp.session_id && sp.session_id === order.stripeSessionId;
   const viaToken = !!sp.t && sp.t === orderToken(order.number);
-  const viaEmail = !!sp.email && sp.email.trim().toLowerCase() === order.email;
   const viaMock = sp.mock === "1" && !stripeEnabled() && Date.now() - order.createdAt.getTime() < 30 * 60_000;
-  if (!viaSession && !viaToken && !viaEmail && !viaMock) return <LookupForm number={number} wrong={!!sp.email} />;
+  if (!viaSession && !viaToken && !viaMock) return <LookupForm number={number} />;
 
   // The webhook is the source of truth, but if the customer is back before it arrived, check Stripe directly.
   if (viaSession && order.status === "pending" && stripeEnabled()) {
@@ -82,16 +82,14 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   );
 }
 
-function LookupForm({ number, wrong }: { number: string; wrong: boolean }) {
+function LookupForm({ number }: { number: string }) {
   return (
     <div className="wrap-narrow" style={{ paddingBlock: "56px 88px" }}>
-      <form className="box f-grid" method="get">
+      <div className="box stack">
         <h1 className="h-card">Bestelling {number} bekijken</h1>
         <p className="muted">Vul het e-mailadres in waarmee je hebt besteld.</p>
-        {wrong && <p className="notice notice-err">Dat e-mailadres hoort niet bij deze bestelling.</p>}
-        <label className="f-field"><span>E-mailadres</span><input className="f-input" type="email" name="email" required autoComplete="email" /></label>
-        <button type="submit" className="btn cta">Bekijken</button>
-      </form>
+        <OrderLookupForm number={number} />
+      </div>
     </div>
   );
 }

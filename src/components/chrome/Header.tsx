@@ -52,6 +52,7 @@ export function Header({ brands }: { brands: NavBrand[] }) {
         </nav>
         <div className="header-tools">
           <button type="button" className="icon-btn" aria-label="Zoeken" aria-expanded={searchOpen} onClick={() => setSearchOpen((o) => !o)}><Icon name="search" /></button>
+          <Link href="/bestelling" className="icon-btn" aria-label="Mijn bestelling" title="Mijn bestelling" aria-current={pathname.startsWith("/bestelling") ? "page" : undefined}><Icon name="account" /></Link>
           <Link href="/mandje" className="cart-btn cta" aria-label={cartLabel}>
             <Icon name="cart" size={20} />
             <span className="cart-label">Mandje · </span>{hydrated ? count : 0}
@@ -73,6 +74,7 @@ export function Header({ brands }: { brands: NavBrand[] }) {
           <Link href="/merken">Merken</Link>
           {brands.map((b) => <Link key={b.slug} href={`/merken/${b.slug}`} className="sub">{b.name}</Link>)}
           {links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          <Link href="/bestelling">Mijn bestelling</Link>
         </nav>
       </div>
     </header>
