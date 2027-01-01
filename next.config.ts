@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Other domains that lead to the shop. Everything goes to one address, so the cart, the
+// admin login and search results aren't split. Each host also needs to be added in Coolify
+// (for its certificate). The outer group matters: Next wraps the value in ^…$.
+const OTHER_HOSTS = "(?:(?:www\\.)?piscococktail\\.(?:be|com|de)|www\\.piscococktail\\.nl)";
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ["sharp", "@prisma/client", "nodemailer"],
   experimental: {
@@ -10,6 +15,7 @@ const nextConfig: NextConfig = {
     // /product/<old-slug>/ is handled in the product page (looked up in the database).
     const brand = (from: string, to: string) => ({ source: `/product-category/${from}/:rest*`, destination: `/merken/${to}`, permanent: true });
     return [
+      { source: "/:path*", has: [{ type: "host", value: OTHER_HOSTS }], destination: "https://piscococktail.nl/:path*", permanent: true },
       brand("dm", "don-merejo"),
       brand("ea", "el-alambique"),
       brand("hda", "hacienda-del-abuelo"),

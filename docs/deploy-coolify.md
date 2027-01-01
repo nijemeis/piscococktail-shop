@@ -38,6 +38,8 @@ App and database talk over Coolify's private Docker network, so `sslmode=disable
   product and brand photos. Without it, every deploy wipes them.
 - **No pre-deployment command.** The image runs migrations itself at start.
 - **Health check:** `/api/health` on port 3000.
+- **Extra domains:** `piscococktail.be`, `.com` and `.de` (and their `www`) redirect to
+  `piscococktail.nl` in `next.config.ts`. Add them under Domains too, so they get certificates.
 - **Domains:** `https://piscococktail.nl,https://www.piscococktail.nl`. Leave the
   `www` → apex redirect on in Coolify. Traefik issues the certificates.
 
