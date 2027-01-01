@@ -16,6 +16,7 @@
     "storage:pull-url": "tsx scripts/pull-media-from-url.ts",
     "postinstall": "prisma generate",
     "import:woo": "tsx scripts/import-woocommerce.ts",
+    "check:live": "tsx scripts/check-live.ts",
     "setup": "prisma generate && prisma migrate dev && tsx prisma/seed.ts --base && tsx scripts/import-woocommerce.ts"
   },
   "dependencies": {

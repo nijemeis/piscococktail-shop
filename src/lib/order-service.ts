@@ -17,8 +17,11 @@ function orderRows(o: { lines: { qty: number; productTitle: string; unitCents: n
  */
 export async function markOrderPaid(orderId: string, opts: { paymentMethod?: string; paymentIntentId?: string } = {}): Promise<void> {
   const updated = await db.$transaction(async (tx) => {
-    const order = await tx.order.findUnique({ where: { id: orderId }, include: { lines: true } });
-    if (!order || order.status !== "pending") return null; // already processed
+    // Claim the order first: the webhook and the customer's return page can arrive at the
+    // same moment, and only the one that flips pending → paid may touch stock and send mail.
+    const claimed = await tx.order.updateMany({ where: { id: orderId, status: "pending" }, data: { status: "paid" } });
+    if (claimed.count === 0) return null; // already processed
+    const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { lines: true } });
     if (!order.stockApplied) {
       for (const l of order.lines) {
         if (!l.productId) continue;

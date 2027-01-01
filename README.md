@@ -57,6 +57,6 @@ run leaves texts alone.
 ## Money and stock
 
 - Prices are integer cents, **including 21% VAT and excise**.
-- Order numbers run from `PC-10001`.
+- Order numbers run from `PC-35711`.
 - Stock goes down when an order is paid. Cancelling or refunding in `/admin` can put it back.
 - A product with stock left empty is not tracked.

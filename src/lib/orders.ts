@@ -46,14 +46,16 @@ export function statusLabel(s: string): string {
   return isOrderStatus(s) ? STATUS_LABEL[s] : s;
 }
 
-/** Order numbers are PC-##### and strictly increasing. */
+/** First order number of the new shop. Raising it makes the next order jump ahead; lowering it has no effect. */
+export const FIRST_ORDER_NUMBER = 35711;
+
+/** Order numbers are PC-##### and strictly increasing. One atomic statement, so parallel checkouts never share a number. */
 export async function nextOrderNumber(): Promise<string> {
-  const c = await db.counter.upsert({
-    where: { name: "order" },
-    create: { name: "order", value: 10001 },
-    update: { value: { increment: 1 } },
-  });
-  return `PC-${c.value}`;
+  const rows = await db.$queryRaw<{ value: number }[]>`
+    INSERT INTO "Counter" ("name", "value") VALUES ('order', ${FIRST_ORDER_NUMBER})
+    ON CONFLICT ("name") DO UPDATE SET "value" = GREATEST("Counter"."value" + 1, ${FIRST_ORDER_NUMBER})
+    RETURNING "value"`;
+  return `PC-${rows[0].value}`;
 }
 
 /** Signed access token for the customer's order page link (so order numbers alone don't open orders). */

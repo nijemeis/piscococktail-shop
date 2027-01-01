@@ -9,7 +9,7 @@ export function OrderLookupForm({ number = "" }: { number?: string }) {
     <form action={action} className="f-grid" key={state.tries ?? 0}>
       {state.error && <p className="notice notice-err" role="alert">{state.error}</p>}
       <label className="f-field"><span>Bestelnummer</span>
-        <input className="f-input" name="number" required defaultValue={state.number ?? number} placeholder="PC-10001" autoComplete="off" autoCapitalize="characters" />
+        <input className="f-input" name="number" required defaultValue={state.number ?? number} placeholder="PC-35711" autoComplete="off" autoCapitalize="characters" />
       </label>
       <label className="f-field"><span>E-mailadres</span>
         <input className="f-input" type="email" name="email" required autoComplete="email" placeholder="jouw@email.nl" defaultValue={state.email} />
